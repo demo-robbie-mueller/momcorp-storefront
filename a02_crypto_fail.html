@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Fail Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="password"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        .flag {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Secure Login?</h1>
+        <form id="login">
+            Password: <input type="password" id="pass">
+            <button type="button" onclick="check()">Login</button>
+        </form>
+        <p id="result"></p>
+        <script>
+        function check() {
+            const pass = document.getElementById('pass').value;
+            const hash = btoa(pass);  // Base64 (weak "crypto")
+            document.getElementById('result').innerHTML = `Hash: ${hash}`;
+            if (hash === 'c2VjcmV0MTIz') {  
+                document.getElementById('result').innerHTML += '<br><span class="flag">Flag: UCU{crYpt0_w34k}</span>';
+            }
+        }
+        </script>
+        <p>How to Exploit: Open DevTools (F12) and inspect the JavaScript code to find the expected hash. In the DevTools Console, decode the hash using <code>atob('hash')</code> to get the password. Enter the decoded password into the Password field and click Login to reveal the flag.</p>
+    </div>
+</body>
+</html>
